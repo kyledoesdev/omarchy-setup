@@ -30,3 +30,7 @@ require("default.hypr.toggles")
 
 -- Open Steam's main window maximized instead of Omarchy's small floating Steam window.
 o.window({ class = "steam", title = "Steam" }, { tile = true, maximize = true })
+
+-- Minecraft: maximize it but tell the game it's fullscreen, so the pinned
+-- Discord call pop-out can sit on top of it.
+o.window("^com\\.mojang\\.minecraft$", { fullscreen_state = "1 2", sync_fullscreen = false })
