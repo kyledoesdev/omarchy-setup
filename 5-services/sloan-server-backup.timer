@@ -2,8 +2,8 @@
 Description=Back up sloan-server's scripts and config to GitHub every night
 
 [Timer]
-# Persistent catches up on the next boot if the desktop was off at 3 AM.
-OnCalendar=*-*-* 03:00:00
+# Persistent catches up on the next boot if the desktop was off at 11 PM.
+OnCalendar=*-*-* 23:00:00 America/New_York
 Persistent=true
 RandomizedDelaySec=10min
 
