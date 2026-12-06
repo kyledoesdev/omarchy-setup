@@ -3,7 +3,8 @@
 # kyledoesdev/sloan-server. Run by sloan-server-backup.timer.
 #
 # 1. On sloan, ./sync copies the live files into ~/sloan-server and commits any
-#    change, signed as the machine (sloan-server) since sloan has no git identity.
+#    change. Commits use the repo's git identity on sloan if one is set, otherwise
+#    they're signed as homelab.
 # 2. Here, ~/Projects/sloan-server takes GitHub's commits and sloan's, merging if both moved.
 # 3. The result goes to GitHub and back to sloan, so all three copies match.
 #
@@ -27,8 +28,12 @@ ssh -o BatchMode=yes -o ConnectTimeout=20 sloan-server '
     ./sync >/dev/null
     if [ -n "$(git status --porcelain)" ]; then
         git add -A
-        git -c user.name=sloan-server -c user.email=sloan-server@localhost \
-            commit -q -m "Sync live files from sloan-server $(date +%F)"
+        if git config user.name >/dev/null; then
+            git commit -q -m "Sync live files from sloan-server $(date +%F)"
+        else
+            git -c user.name=homelab -c user.email=homelab@localhost \
+                commit -q -m "Sync live files from sloan-server $(date +%F)"
+        fi
         echo "Committed changes on sloan."
     fi
 '
