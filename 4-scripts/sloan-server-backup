@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
 # Nightly backup of sloan-server's scripts and config to the private GitHub repo
-# kyledoesdev/sloan-server. Run by sloan-server-backup.timer.
+# kyledoesdev/homelab. Run by sloan-server-backup.timer.
 #
-# 1. On sloan, ./sync copies the live files into ~/sloan-server and commits any
+# 1. On sloan, ./sync copies the live files into ~/homelab and commits any
 #    change. Commits use the repo's git identity on sloan if one is set, otherwise
 #    they're signed as homelab.
-# 2. Here, ~/Projects/sloan-server takes GitHub's commits and sloan's, merging if both moved.
+# 2. Here, ~/Projects/homelab takes GitHub's commits and sloan's, merging if both moved.
 # 3. The result goes to GitHub and back to sloan, so all three copies match.
 #
 # Secrets never reach the repo: sync skips them on purpose. Sloan isn't signed in to
 # GitHub, which is why this desktop does the pushing.
 set -euo pipefail
 
-repo=$HOME/Projects/sloan-server
+repo=$HOME/Projects/homelab
 
 fail() {
     notify-send -u critical "Sloan server backup failed" "$1" 2>/dev/null || true
@@ -23,7 +23,7 @@ trap 'fail "Stopped at line $LINENO. Run: journalctl --user -u sloan-server-back
 
 ssh -o BatchMode=yes -o ConnectTimeout=20 sloan-server '
     set -euo pipefail
-    cd ~/sloan-server
+    cd ~/homelab
     git config receive.denyCurrentBranch updateInstead
     ./sync >/dev/null
     if [ -n "$(git status --porcelain)" ]; then
