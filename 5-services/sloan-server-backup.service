@@ -1,0 +1,7 @@
+[Unit]
+Description=Back up sloan-server's scripts and config to GitHub
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/sloan-server-backup

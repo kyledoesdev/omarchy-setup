@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Nightly backup of sloan-server's scripts and config to the private GitHub repo
+# kyledoesdev/sloan-server. Run by sloan-server-backup.timer.
+#
+# 1. On sloan, ./sync copies the live files into ~/sloan-server and commits any
+#    change, signed as the machine (sloan-server) since sloan has no git identity.
+# 2. Here, ~/Projects/sloan-server takes GitHub's commits and sloan's, merging if both moved.
+# 3. The result goes to GitHub and back to sloan, so all three copies match.
+#
+# Secrets never reach the repo: sync skips them on purpose. Sloan isn't signed in to
+# GitHub, which is why this desktop does the pushing.
+set -euo pipefail
+
+repo=$HOME/Projects/sloan-server
+
+fail() {
+    notify-send -u critical "Sloan server backup failed" "$1" 2>/dev/null || true
+    echo "$1" >&2
+    exit 1
+}
+trap 'fail "Stopped at line $LINENO. Run: journalctl --user -u sloan-server-backup"' ERR
+
+ssh -o BatchMode=yes -o ConnectTimeout=20 sloan-server '
+    set -euo pipefail
+    cd ~/sloan-server
+    git config receive.denyCurrentBranch updateInstead
+    ./sync >/dev/null
+    if [ -n "$(git status --porcelain)" ]; then
+        git add -A
+        git -c user.name=sloan-server -c user.email=sloan-server@localhost \
+            commit -q -m "Sync live files from sloan-server $(date +%F)"
+        echo "Committed changes on sloan."
+    fi
+'
+
+cd "$repo"
+if [ -n "$(git status --porcelain)" ]; then
+    fail "$repo has uncommitted changes, so nothing was merged. Commit or stash them first."
+fi
+
+git switch -q master
+git fetch -q origin
+git fetch -q server
+git merge -q --ff-only origin/master
+if ! git merge -q --no-edit server/master; then
+    git merge --abort
+    fail "Sloan's changes conflict with GitHub's. Merge server/master by hand in $repo."
+fi
+
+if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/master)" ]; then
+    git push -q origin master
+    echo "Pushed to GitHub."
+fi
+if [ "$(git rev-parse HEAD)" != "$(git rev-parse server/master)" ]; then
+    git push -q server master
+    echo "Updated sloan's copy."
+fi
+echo "Sloan server backup is up to date."

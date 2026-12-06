@@ -7,3 +7,4 @@ lifeos-serve-env.path
 songrank-serve.service
 mysql8.service
 costream-chat.service
+sloan-server-backup.timer

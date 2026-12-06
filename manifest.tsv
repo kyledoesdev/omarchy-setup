@@ -73,3 +73,6 @@ file	5-services/system/v4l2loopback-hd60.conf	/etc/modprobe.d/v4l2loopback-hd60.
 file	5-services/system/camlink-4k-loopback.kyle.conf	/etc/systemd/system/camlink-4k-loopback.service.d/kyle.conf
 file	5-services/system/camlink-split.service	/etc/systemd/system/camlink-split.service
 file	5-services/costream-chat.service	~/.config/systemd/user/costream-chat.service
+file	4-scripts/sloan-server-backup	~/.local/bin/sloan-server-backup
+file	5-services/sloan-server-backup.service	~/.config/systemd/user/sloan-server-backup.service
+file	5-services/sloan-server-backup.timer	~/.config/systemd/user/sloan-server-backup.timer
