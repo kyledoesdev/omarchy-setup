@@ -76,3 +76,4 @@ file	5-services/costream-chat.service	~/.config/systemd/user/costream-chat.servi
 file	4-scripts/sloan-server-backup	~/.local/bin/sloan-server-backup
 file	5-services/sloan-server-backup.service	~/.config/systemd/user/sloan-server-backup.service
 file	5-services/sloan-server-backup.timer	~/.config/systemd/user/sloan-server-backup.timer
+file	4-scripts/minecraft-launcher-quiet	~/.local/bin/minecraft-launcher-quiet

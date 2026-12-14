@@ -54,6 +54,6 @@ fullscreen=--fs
 mpv "av://v4l2:$VIDEO" \
   --title="$TITLE" --wayland-app-id=hd60-viewer $fullscreen \
   --profile=low-latency --untimed --no-cache --no-audio \
-  --demuxer-lavf-o=input_format=nv12,video_size=1920x1080,framerate=60 \
+  --demuxer-lavf-o=input_format=yuyv422,video_size=1920x1080,framerate=60 \
   --hwdec=no --no-osc --osd-level=0 --cursor-autohide=500 \
   --keep-open=no --idle=no

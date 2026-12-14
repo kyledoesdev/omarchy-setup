@@ -1,0 +1,7 @@
+#!/bin/sh
+# Starts the Minecraft launcher without crash dumps. Its helper processes
+# crash (SIGABRT inside Mojang's liblauncher.so) many times on every launch,
+# and saving a 19 MB dump for each one maxed out the CPU. With the core size
+# limit at 0, systemd-coredump still logs each crash but skips the dump.
+ulimit -c 0
+exec /usr/bin/minecraft-launcher.sh "$@"
