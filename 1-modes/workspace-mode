@@ -241,6 +241,25 @@ find_windows() {
         | "\(.address) \(.workspace.id)"'
 }
 
+# Brave's session restore reopens the YouTube chat window on the last URL it
+# had, which is the chat of an older stream (a new video ID every stream).
+# Close any chat window that isn't on the current stream so the loop below
+# opens a fresh one, which waits for and follows the live video.
+close_stale_youtube_chat() {
+  local live addr title id closed=""
+  live=$(curl -s --max-time 2 http://127.0.0.1:7474/api/status | jq -r '.youtube.videoId // empty' 2>/dev/null)
+  while IFS=$'\t' read -r addr title; do
+    [[ -z $addr ]] && continue
+    [[ $title =~ [?\&]v=([A-Za-z0-9_-]{11}) ]] || continue
+    id=${BASH_REMATCH[1]}
+    [[ $id == "$live" ]] && continue
+    dispatch "hl.dsp.window.close({ window = \"address:$addr\" })"
+    closed=1
+  done < <(hyprctl clients -j | jq -r --arg c "${CLASS[youtube_chat]}" '.[] | select(.class | test($c; "i")) | "\(.address)\t\(.title)"')
+  [[ -n $closed ]] && sleep 1
+}
+[[ $MODE_NAME == streaming ]] && close_stale_youtube_chat
+
 declare -A ADDR=() CHANGED=() LAUNCHED=() BEFORE=() DISPLACED=()
 for slot in "${SLOTS[@]}"; do
   IFS='|' read -r screen app place <<<"$slot"
