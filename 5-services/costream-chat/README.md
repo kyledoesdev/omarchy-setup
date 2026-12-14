@@ -7,7 +7,7 @@ Runs as a systemd user service (`costream-chat.service`) on http://127.0.0.1:747
 ## What it does
 
 - Reads Twitch chat (anonymous, read-only) and YouTube live chat (no login) and merges them.
-- `/overlay` is the OBS browser source "Chat (Twitch + YouTube)" in the Browser Sources group. Each line has a Twitch or YouTube icon. Each line fades after 2 minutes (`?fade=30` changes that, `?fade=0` keeps lines up). `?platforms=twitch` makes it Twitch-only.
+- `/overlay` is the OBS browser source "Chat (Twitch + YouTube)" in the Browser Sources group. Each line has a Twitch or YouTube icon. Each line fades after 1 minute, and older lines are dimmer than the newest few (`?fade=30` changes that, `?fade=0` keeps lines up). `?platforms=twitch` makes it Twitch-only.
 - `/youtube-studio-chat` is the YouTube chat window in Streaming mode (Super+3), under the Twitch chat popout. It waits until the service sees the YouTube stream, then turns into YouTube Studio's popout chat for it (full mod tools). YouTube makes a new video ID every stream, which is why it can't be a fixed link. Close it after a stream so the next Super+3 opens a fresh one.
 - `/youtube-activity` is the YouTube activity panel under the Twitch activity feed. `/youtube-chat` is the older read-only YouTube chat panel; its "Mod tools" button opens YouTube's popout chat for the current stream.
 - `/chat` shows both chats mixed in one window, if you ever want that instead.
