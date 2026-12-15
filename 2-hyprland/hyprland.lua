@@ -30,3 +30,8 @@ require("default.hypr.toggles")
 
 -- Open Steam's main window maximized instead of Omarchy's small floating Steam window.
 o.window({ class = "steam", title = "Steam" }, { tile = true, maximize = true })
+
+-- Blue Prince is a streaming game: open it on the streaming mode's middle
+-- screen (workspace 13, DP-1) instead of wherever focus happens to be.
+-- workspace-mode also keeps it there when switching to Home.
+o.window("steam_app_1569580", { workspace = "13" })
