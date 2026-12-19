@@ -35,3 +35,7 @@ o.window({ class = "steam", title = "Steam" }, { tile = true, maximize = true })
 -- screen (workspace 13, DP-1) instead of wherever focus happens to be.
 -- workspace-mode also keeps it there when switching to Home.
 o.window("steam_app_1569580", { workspace = "13" })
+
+-- Enshrouded runs inside gamescope, so match its window by title. It lives on
+-- Home's middle screen (workspace 11, DP-1); workspace-mode keeps it there too.
+o.window({ class = "gamescope", title = "Enshrouded" }, { workspace = "11" })
