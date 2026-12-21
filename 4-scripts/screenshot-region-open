@@ -1,0 +1,20 @@
+#!/bin/bash
+# Mac-style Ctrl+Shift+4: drag a region and the shot is saved, copied to the
+# clipboard and opened in the image viewer. Escape cancels without a shot.
+# Bound in ~/.config/hypr/bindings.lua.
+
+set -uo pipefail
+
+dir=${OMASNAP_SCREENSHOT_DIR:-${OMARCHY_SCREENSHOT_DIR:-$HOME/Pictures/Screenshots}}
+mkdir -p "$dir"
+
+marker=$(mktemp)
+trap 'rm -f "$marker"' EXIT
+
+omasnap --save region || exit 0
+
+shot=$(find "$dir" -maxdepth 1 -type f -name '*.png' -newer "$marker" -printf '%T@ %p\n' | sort -n | tail -1 | cut -d' ' -f2-)
+[[ -n $shot ]] || exit 0
+
+wl-copy --type image/png <"$shot"
+exec uwsm-app -- imv "$shot"

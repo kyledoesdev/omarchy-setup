@@ -95,6 +95,10 @@ hl.unbind("SUPER + SHIFT + D")
 -- SUPER+SHIFT+P opened the Google Photos web app, which was removed
 hl.unbind("SUPER + SHIFT + P")
 
+-- Mac-style CTRL+SHIFT+4: drag a region, then it saves, copies and opens.
+-- Number keys go by keycode here too (4 = code:13).
+o.bind("CTRL + SHIFT + code:13", "Screenshot region and open it", os.getenv("HOME") .. "/.local/bin/screenshot-region-open")
+
 
 -- Logitech MX Keys examples:
 -- o.bind("SUPER + SHIFT + S", nil, "omarchy-capture-screenshot")
