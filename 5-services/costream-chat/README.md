@@ -8,7 +8,8 @@ Runs as a systemd user service (`costream-chat.service`) on http://127.0.0.1:747
 
 - Reads Twitch chat (anonymous, read-only) and YouTube live chat (no login) and merges them.
 - `/overlay` is the OBS browser source "Chat (Twitch + YouTube)" in the Browser Sources group. Each line has a Twitch or YouTube icon. Each line fades after 1 minute, and older lines are dimmer than the newest few (`?fade=30` changes that, `?fade=0` keeps lines up). `?platforms=twitch` makes it Twitch-only.
-- `/youtube-studio-chat` is the YouTube chat window in Streaming mode (Super+3), under the Twitch chat popout. It waits until the service sees the YouTube stream, then turns into YouTube Studio's popout chat for it (full mod tools). YouTube makes a new video ID every stream, which is why it can't be a fixed link. Close it after a stream so the next Super+3 opens a fresh one.
+- The Twitch chat window in Streaming mode (Super+3) shows YouTube messages too, through the `custom-live-stream-chat` Brave extension in `~/Projects/custom-live-stream-chat`. It reads `/events` from here, and its "Open YouTube chat" button uses `POST /api/open-youtube-chat` to open YouTube Studio's chat in its own window.
+- `/youtube-studio-chat` is the older waiting page that turns into YouTube Studio's popout chat once the stream is live. Streaming mode no longer opens it.
 - `/youtube-activity` is the YouTube activity panel under the Twitch activity feed. `/youtube-chat` is the older read-only YouTube chat panel; its "Mod tools" button opens YouTube's popout chat for the current stream.
 - `/chat` shows both chats mixed in one window, if you ever want that instead.
 - Watches OBS through obs-websocket. When the Twitch stream starts, it starts every output in the Aitum Multistream dock (YouTube) that has a stream key and is switched on. One without a key is skipped with a "Streaming to Twitch only" notification. When Twitch stops, it stops them.

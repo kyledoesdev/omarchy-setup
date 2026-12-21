@@ -887,6 +887,16 @@ const server = http.createServer((req, res) => {
     res.writeHead(204);
     return res.end();
   }
+  if (p === '/api/open-youtube-chat' && req.method === 'POST') {
+    // For the custom-live-stream-chat Brave extension: YouTube Studio's chat in
+    // its own window. Other sites can't send this header, so they can't open it.
+    if (req.headers['x-costream'] !== '1') return res.writeHead(403).end();
+    const target = status.youtube.videoId
+      ? `https://studio.youtube.com/live_chat?is_popout=1&v=${status.youtube.videoId}`
+      : `https://studio.youtube.com/channel/${config.youtube.channelId}/livestreaming`;
+    execFile('uwsm-app', ['--', 'brave', '--profile-directory=Default', `--app=${target}`], (e) => e && log('http', 'could not open YouTube chat:', e.message));
+    return res.writeHead(204).end();
+  }
   if (p === '/open/youtube-chat') {
     // YouTube's own popout chat for the current stream, with full mod tools.
     const target = status.youtube.videoId
