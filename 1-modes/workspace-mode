@@ -111,9 +111,9 @@ GAME_CLASSES='^(steam|steam_app_[0-9]+|minecraft-launcher|minecraft.*|stardew.*)
 # also opens them there. Blue Prince = steam_app_1569580.
 STREAM_GAME_CLASSES='^(steam_app_1569580)$'
 
-# Games that always go to Home's middle screen, by window title, because they
-# run inside gamescope (class "gamescope") rather than as steam_app_<id>.
-HOME_MIDDLE_GAME_TITLES='^(Enshrouded)$'
+# The same, by window title, for games that run inside gamescope (class
+# "gamescope") rather than as steam_app_<id>.
+STREAM_GAME_TITLES='^(Enshrouded)$'
 
 # How long to wait for a freshly launched app to show a window.
 LAUNCH_WAIT=40 # half-seconds
@@ -239,19 +239,10 @@ fi
 
 if [[ $SLOT == 3 ]]; then
   stream_ws=$(workspace_for M)
-  hyprctl clients -j | jq -r --arg c "$STREAM_GAME_CLASSES" --argjson ws "$stream_ws" '
-    .[] | select(.class | test($c; "i")) | select(.workspace.id != $ws) | .address' |
+  hyprctl clients -j | jq -r --arg c "$STREAM_GAME_CLASSES" --arg t "$STREAM_GAME_TITLES" --argjson ws "$stream_ws" '
+    .[] | select((.class | test($c; "i")) or (.class == "gamescope" and (.title | test($t)))) | select(.workspace.id != $ws) | .address' |
     while read -r addr; do
       dispatch "hl.dsp.window.move({ workspace = \"$stream_ws\", follow = false, window = \"address:$addr\" })"
-    done
-fi
-
-if [[ $SLOT == 1 ]]; then
-  home_middle=$(workspace_for M)
-  hyprctl clients -j | jq -r --arg t "$HOME_MIDDLE_GAME_TITLES" --argjson ws "$home_middle" '
-    .[] | select(.class == "gamescope") | select(.title | test($t)) | select(.workspace.id != $ws) | .address' |
-    while read -r addr; do
-      dispatch "hl.dsp.window.move({ workspace = \"$home_middle\", follow = false, window = \"address:$addr\" })"
     done
 fi
 

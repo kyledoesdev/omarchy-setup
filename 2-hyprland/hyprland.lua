@@ -37,8 +37,8 @@ o.window({ class = "steam", title = "Steam" }, { tile = true, maximize = true })
 o.window("steam_app_1569580", { workspace = "13" })
 
 -- Enshrouded runs inside gamescope, so match its window by title. It lives on
--- Home's middle screen (workspace 11, DP-1); workspace-mode keeps it there too.
-o.window({ class = "gamescope", title = "Enshrouded" }, { workspace = "11" })
+-- Streaming's middle screen (workspace 13, DP-1); workspace-mode keeps it there too.
+o.window({ class = "gamescope", title = "Enshrouded" }, { workspace = "13" })
 
 -- YouTube Studio's chat, opened from the merged Twitch chat window for replies
 -- and mod tools. Float it so it isn't tiled behind the streaming panels.
